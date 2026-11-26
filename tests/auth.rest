@@ -4,6 +4,7 @@
 
 @server = {{host}}:{{port}}
 
+@token = {{/api/auth/login.response.body.token}}
 
 ### REGISTER
 POST {{server}}/api/auth/register

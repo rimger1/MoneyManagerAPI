@@ -58,7 +58,6 @@ router.post('/login', (req,res) => {
             email: result[0].email,
             role: result[0].role
         })
-        console.log(token)
         return res.status(200).json({message: 'Login successful', token})
     })
 })

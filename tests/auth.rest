@@ -1,0 +1,27 @@
+@host = http://localhost
+
+@port= 3000
+
+@server = {{host}}:{{port}}
+
+
+### REGISTER
+POST {{server}}/api/auth/register
+Content-Type: application/json
+
+{
+    "username": "a",
+    "email": "a",
+    "passwd": "a",
+    "confirm": "a"
+}
+
+
+### LOGIN
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "a",
+    "passwd": "a"
+}

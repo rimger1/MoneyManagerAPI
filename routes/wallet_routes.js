@@ -95,7 +95,7 @@ router.delete('/:id', tokenCheck, (req, res) => {
         if (results.affectedRows === 0) {
             return res.status(404).json({ error: 'Wallet not found' })
         }
-        
+
         return res.status(200).json({ message: 'Wallet deleted successfully' })
     })
 })

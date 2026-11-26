@@ -25,6 +25,7 @@ router.post('/new', tokenCheck, (req, res) => {
             console.error('Error creating wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })
         }
+
         return res.status(201).json({ message: 'Wallet created successfully', wallet: results })
     })
 })
@@ -36,6 +37,11 @@ router.get('/', tokenCheck, (req, res) => {
             console.error('Error fetching wallets:', err)
             return res.status(500).json({ error: 'Internal server error' })
         }
+
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'No wallets found' })
+        }
+
         return res.status(200).json(results)
     })
 })
@@ -48,9 +54,11 @@ router.get('/:id', tokenCheck, (req, res) => {
             console.error('Error fetching wallet by ID:', err)
             return res.status(500).json({ error: 'Internal server error' })
         }
+
         if (results.length === 0) {
             return res.status(404).json({ error: 'Wallet not found' })
         }
+
         return res.status(200).json(results[0])
     })
 })
@@ -65,9 +73,11 @@ router.put('/:id', tokenCheck, (req, res) => {
             console.error('Error updating wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })
         }
+
         if (results.affectedRows === 0) {
             return res.status(404).json({ error: 'Wallet not found' })
         }
+
         return res.status(200).json({ message: 'Wallet updated successfully' })
     })
 })
@@ -81,9 +91,11 @@ router.delete('/:id', tokenCheck, (req, res) => {
             console.error('Error deleting wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })
         }
+
         if (results.affectedRows === 0) {
             return res.status(404).json({ error: 'Wallet not found' })
         }
+        
         return res.status(200).json({ message: 'Wallet deleted successfully' })
     })
 })

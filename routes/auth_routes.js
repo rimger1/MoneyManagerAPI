@@ -40,7 +40,28 @@ router.post('/register', (req,res) => {
 
 
 //LOGIN A USER
-router.post('/login', (req,res) => {})
+router.post('/login', (req,res) => {
+    const { email, passwd } = req.body
+    if(!email || !passwd){
+        return res.status(400).json({error: 'Missing required fields'})
+    }
+    db.query('SELECT * FROM users WHERE email = ? AND passwd = ?', [email, SHA1(passwd)], (err, result) => {
+        if(err) {
+            return res.status(500).json({error: 'Database error'})
+        }
+        if(result.length == 0){
+            return res.status(401).json({error: 'Invalid email or password'})
+        }
+        const token = generateToken({
+            id: result[0].id,
+            username: result[0].username,
+            email: result[0].email,
+            role: result[0].role
+        })
+        console.log(token)
+        return res.status(200).json({message: 'Login successful', token})
+    })
+})
 
 
 module.exports = router

@@ -15,3 +15,13 @@ Content-Type: application/json
     "passwd": "a",
     "confirm": "a"
 }
+
+
+### LOGIN
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "a",
+    "passwd": "a"
+}

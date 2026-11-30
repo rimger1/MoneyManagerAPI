@@ -20,3 +20,33 @@ Content-Type: application/json
 GET {{server}}/api/categories
 Content-Type: application/json
 Authorization: Bearer {{token}}
+
+### GET CATEGORY BY ID
+GET {{server}}/api/categories/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### CREATE CATEGORY
+POST {{server}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "test",
+    "type": "income"
+}
+
+### UPDATE CATEGORY
+PUT {{server}}/api/categories/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "test vege",
+    "type": "expense"
+}
+
+#### DELETE CATEGORY
+DELETE {{server}}/api/categories/1
+Content-Type: application/json
+Authorization: Bearer {{token}}

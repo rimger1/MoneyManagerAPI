@@ -1,0 +1,22 @@
+@host = http://localhost
+
+@port= 3000
+
+@server = {{host}}:{{port}}
+
+@token = {{/api/auth/login.response.body.token}}
+
+
+### LOGIN
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "a",
+    "passwd": "a"
+}
+
+### GET ALL CATEGORIES
+GET {{server}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{token}}

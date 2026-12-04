@@ -6,21 +6,21 @@ const { tokenCheck } = require('../utils/jwt')
 
 // NEW WALLET
 router.post('/new', tokenCheck, (req, res) => {
-    const { wallet_name, wallet_description, wallet_currency, wallet_starter_balance, wallet_balance,  } = req.body
+    const { wallet_name, wallet_description, wallet_currency, wallet_balance,  } = req.body
+
+    if(!wallet_name || !wallet_currency || !wallet_balance) {
+        return res.status(400).json({ error: 'Missing required fields' })
+    }
+
+    if(wallet_balance < 0) {
+        return res.status(400).json({ error: 'Balance cannot be negative' })
+    }
 
     if(!wallet_name || !wallet_currency || !wallet_starter_balance) {
         return res.status(400).json({ error: 'Missing required fields' })
     }
 
-    if(wallet_starter_balance < 0 || wallet_balance < 0) {
-        return res.status(400).json({ error: 'Starter balance or balance cannot be negative' })
-    }
-
-    if(!wallet_name || !wallet_currency || !wallet_starter_balance) {
-        return res.status(400).json({ error: 'Missing required fields' })
-    }
-
-    db.query('INSERT INTO wallets (name, description, currency, starter_balance, balance) VALUES (?, ?, ?, ?, ?)', [wallet_name, wallet_description, wallet_currency, wallet_starter_balance, wallet_balance], (err, results) => {
+    db.query('INSERT INTO wallets (name, description, currency, starter_balance, balance) VALUES (?, ?, ?, ?, ?)', [wallet_name, wallet_description, wallet_currency, wallet_balance], (err, results) => {
         if (err) {
             console.error('Error creating wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -40,6 +40,23 @@ router.get('/', tokenCheck, (req, res) => {
 
         if (results.length === 0) {
             return res.status(404).json({ error: 'No wallets found' })
+        }
+
+        return res.status(200).json(results)
+    })
+})
+
+// GET WALLET BY BALANCE
+router.get('/balance/:balance', tokenCheck, (req, res) => {
+    const { balance } = req.params
+    db.query('SELECT * FROM wallets WHERE balance = ?', [balance], (err, results) => {
+        if (err) {
+            console.error('Error fetching wallet by balance:', err)
+            return res.status(500).json({ error: 'Internal server error' })
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'Wallet not found' })
         }
 
         return res.status(200).json(results)

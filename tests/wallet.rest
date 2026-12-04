@@ -14,3 +14,9 @@ Content-Type: application/json
     "email": "a",
     "passwd": "a"
 }
+
+
+
+### GET WALLET
+GET {{server}}/api/wallet
+Authorization: Bearer {{token}}

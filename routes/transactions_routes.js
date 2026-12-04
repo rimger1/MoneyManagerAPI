@@ -37,23 +37,6 @@ router.get('/:id', (req, res) => {
     })
 })
 
-// GET TRANSACTIONS BY WALLET ID
-router.get('/wallet/:walletId', (req, res) => {
-    const { walletId } = req.params
-    db.query('SELECT * FROM transactions WHERE wallet_id = ?', [walletId], (err, results) => {
-        if (err) {
-            console.error('Error fetching transactions by wallet ID:', err)
-            return res.status(500).json({ error: 'Internal server error' })
-        }
-
-        if (results.length === 0) {
-            return res.status(404).json({ error: 'No transactions found for this wallet' })
-        }
-
-        return res.status(200).json(results)
-    })
-})
-
 // POST NEW TRANSACTION
 router.post('/', (req, res) => {
     const { wallet_id, amount, description, date, category, type } = req.body

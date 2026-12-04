@@ -2,7 +2,7 @@ const express = require('express')
 const router = express.Router()
 const SHA1 = require('sha1')
 var db = require('../utils/db')
-const { generateToken } = require('../utils/jwt')
+const { generateToken, tokenCheck } = require('../utils/jwt')
 const passwdRegexp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/
 
 // REGISTER A NEW USER
@@ -60,6 +60,12 @@ router.post('/login', (req,res) => {
         })
         return res.status(200).json({message: 'Login successful', token})
     })
+})
+
+
+// GET PROFILE
+router.get('/profile', tokenCheck, (req,res) => {
+    
 })
 
 

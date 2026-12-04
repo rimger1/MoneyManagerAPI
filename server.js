@@ -22,7 +22,7 @@ app.use(express.urlencoded({extended:true}))
 
 app.use('/api/calendar', calendarroutes)
 app.use('/api/categories', categoriesroutes)
-app.use('/api/frequent_transactions', frequenttransactionsroutes)
+app.use('/api/recurring', frequenttransactionsroutes)
 app.use('/api/statistics', statisticsroutes)
 app.use('/api/transactions', transactionsroutes)
 app.use('/api/transfers', transfersroutes)

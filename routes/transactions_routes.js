@@ -40,6 +40,82 @@ router.get('/:id', tokenCheck, (req, res) => {
     })
 })
 
+// GET TRANSACTIONS BY WALLET ID
+router.get('/wallet/:wallet_id', tokenCheck, (req, res) => {
+    const { wallet_id } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM transactions WHERE wallet_id = ? AND user_id = ?', [wallet_id, userID], (err, results) => {
+        if (err) {
+            console.error('Error fetching transactions by wallet ID:', err)
+            return res.status(500).json({ error: 'Internal server error' })
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'No transactions found for this wallet' })
+        }
+
+        return res.status(200).json(results)
+    })
+})
+
+// GET TRANSACTIONS BY DATE
+router.get('/date/:date', tokenCheck, (req, res) => {
+    const { date } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM transactions WHERE date = ? AND user_id = ?', [date, userID], (err, results) => {
+        if (err) {
+            console.error('Error fetching transactions by date:', err)
+            return res.status(500).json({ error: 'Internal server error' })
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'No transactions found for this date' })
+        }
+
+        return res.status(200).json(results)
+    })
+})
+
+// GET TRANSACTIONS BY CATEGORY
+router.get('/category/:category', tokenCheck, (req, res) => {
+    const { category } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM transactions WHERE category = ? AND user_id = ?', [category, userID], (err, results) => {
+        if (err) {
+            console.error('Error fetching transactions by category:', err)
+            return res.status(500).json({ error: 'Internal server error' })
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'No transactions found for this category' })
+        }
+
+        return res.status(200).json(results)
+    })
+})
+
+// GET TRANSACTIONS BY TYPE
+router.get('/type/:type', tokenCheck, (req, res) => {
+    const { type } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM transactions WHERE type = ? AND user_id = ?', [type, userID], (err, results) => {
+        if (err) {
+            console.error('Error fetching transactions by type:', err)
+            return res.status(500).json({ error: 'Internal server error' })
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'No transactions found for this type' })
+        }
+
+        return res.status(200).json(results)
+    })
+})
+
 // POST NEW TRANSACTION
 router.post('/', tokenCheck, (req, res) => {
     const { wallet_id, amount, description, date, category, type } = req.body;

@@ -17,7 +17,6 @@ function CategoryCheck(req, _res, next) {
 }
 
 //GET all categories
-
 router.get('/', tokenCheck, CategoryCheck,  (req, res) => {
     const categories = req.categories;
     
@@ -46,7 +45,6 @@ router.get('/:id', tokenCheck, (req, res) => {
         }
     });
 });
-
 
 //POST create new category
 router.post('/', tokenCheck, (req, res) => {

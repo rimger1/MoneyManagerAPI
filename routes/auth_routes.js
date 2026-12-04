@@ -38,7 +38,6 @@ router.post('/register', (req,res) => {
     })
 })
 
-
 //LOGIN A USER
 router.post('/login', (req,res) => {
     const { email, passwd } = req.body
@@ -62,7 +61,6 @@ router.post('/login', (req,res) => {
     })
 })
 
-
 // GET PROFILE
 router.get('/profile', tokenCheck, (req,res) => {
         const userId = req.body.userId
@@ -76,7 +74,6 @@ router.get('/profile', tokenCheck, (req,res) => {
         return res.status(200).json({user: result[0]})
     })
 })
-
 
 // UPDATE PROFILE
 router.put('/profile', tokenCheck, (req,res) => {
@@ -95,6 +92,5 @@ router.put('/profile', tokenCheck, (req,res) => {
         return res.status(200).json({message: 'Profile updated successfully'})
     })
 })
-
 
 module.exports = router

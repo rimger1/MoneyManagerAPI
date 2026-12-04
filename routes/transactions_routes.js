@@ -1,11 +1,10 @@
 const express = require('express')
 const router = express.Router()
-const SHA1 = require('sha1')
 var db = require('../utils/db')
-const { generateToken } = require('../utils/jwt')
+const { tokenCheck } = require('../utils/jwt')
 
 // GET TRANSACTIONS
-router.get('/', (req, res) => {
+router.get('/', tokenCheck, (req, res) => {
     db.query('SELECT * FROM transactions', (err, results) => {
         if (err) {
             console.error('Error fetching transactions:', err)
@@ -21,7 +20,7 @@ router.get('/', (req, res) => {
 })
 
 // GET TRANSACTIONS BY ID
-router.get('/:id', (req, res) => {
+router.get('/:id', tokenCheck, (req, res) => {
     const { id } = req.params
     db.query('SELECT * FROM transactions WHERE id = ?', [id], (err, results) => {
         if (err) {
@@ -38,7 +37,7 @@ router.get('/:id', (req, res) => {
 })
 
 // POST NEW TRANSACTION
-router.post('/', (req, res) => {
+router.post('/', tokenCheck, (req, res) => {
     const { wallet_id, amount, description, date, category, type } = req.body
     db.query('INSERT INTO transactions (wallet_id, amount, description, date, category, type) VALUES (?, ?, ?, ?, ?, ?)', [wallet_id, amount, description, date, category, type], (err, results) => {
         if (err) {
@@ -55,7 +54,7 @@ router.post('/', (req, res) => {
 })
 
 // PUT TRANSACTION BY ID
-router.put('/:id', (req, res) => {
+router.put('/:id', tokenCheck, (req, res) => {
     const { id } = req.params
     const { wallet_id, amount, description, date, category, type } = req.body
     db.query('UPDATE transactions SET wallet_id = ?, amount = ?, description = ?, date = ?, category = ?, type = ? WHERE id = ?', [wallet_id, amount, description, date, category, type, id], (err, results) => {
@@ -73,7 +72,7 @@ router.put('/:id', (req, res) => {
 })
 
 // DELETE TRANSACTION BY ID
-router.delete('/:id', (req, res) => {
+router.delete('/:id', tokenCheck, (req, res) => {
     const { id } = req.params
     db.query('DELETE FROM transactions WHERE id = ?', [id], (err, results) => {
         if (err) {

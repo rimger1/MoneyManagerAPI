@@ -1,10 +1,7 @@
 @host = http://localhost
-
-@port= 3000
-
+@port = 3000
 @server = {{host}}:{{port}}
-
-@token = {{/api/auth/login.response.body.token}}
+@token = {{login.response.body.token}}
 
 ### REGISTER
 POST {{server}}/api/auth/register
@@ -17,12 +14,33 @@ Content-Type: application/json
     "confirm": "a"
 }
 
-
 ### LOGIN
+# @name login
 POST {{server}}/api/auth/login
 Content-Type: application/json
 
 {
     "email": "a",
     "passwd": "a"
+}
+
+### GET PROFILE
+GET {{server}}/api/auth/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": 1
+}
+
+
+### update profile
+PUT {{server}}/api/auth/profile
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": 1,
+    "username": "b",
+    "email": "b"
 }

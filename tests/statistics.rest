@@ -1,0 +1,45 @@
+@host = http://localhost
+
+@port= 3000
+
+@server = {{host}}:{{port}}
+
+@token = {{login.response.body.token}}
+
+### LOGIN
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "a",
+    "passwd": "a"
+}
+
+### TOTAL INCOME
+GET {{server}}/api/statistics/total-income
+Authorization: Bearer {{token}}
+
+### TOTAL EXPENSES
+GET {{server}}/api/statistics/total-expenses
+Authorization: Bearer {{token}}
+
+### MONTHLY RESULT
+GET {{server}}/api/statistics/monthly-result
+Authorization: Bearer {{token}}
+
+### MONTHLY RESULT BY YEAR
+GET {{server}}/api/statistics/monthly-result?year=2026
+Authorization: Bearer {{token}}
+
+### LARGEST EXPENSE
+GET {{server}}/api/statistics/largest-expense
+Authorization: Bearer {{token}}
+
+### AVERAGE DAILY EXPENSE
+GET {{server}}/api/statistics/average-daily-expense
+Authorization: Bearer {{token}}
+
+### AVERAGE MONTHLY EXPENSE
+GET {{server}}/api/statistics/average-monthly-expense
+Authorization: Bearer {{token}}

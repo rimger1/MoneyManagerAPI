@@ -1,12 +1,12 @@
 const express = require('express')
 const router = express.Router()
-const SHA1 = require('sha1')
 var db = require('../utils/db')
 const { tokenCheck } = require('../utils/jwt')
 
 // NEW WALLET
 router.post('/new', tokenCheck, (req, res) => {
-    const { wallet_name, wallet_description, wallet_currency, wallet_balance,  } = req.body
+    const { wallet_name, wallet_description, wallet_currency, wallet_balance } = req.body;
+    const userID = req.body.user_id;
 
     if(!wallet_name || !wallet_currency || !wallet_balance) {
         return res.status(400).json({ error: 'Missing required fields' })
@@ -20,7 +20,7 @@ router.post('/new', tokenCheck, (req, res) => {
         return res.status(400).json({ error: 'Missing required fields' })
     }
 
-    db.query('INSERT INTO wallets (name, description, currency, starter_balance, balance) VALUES (?, ?, ?, ?, ?)', [wallet_name, wallet_description, wallet_currency, wallet_balance], (err, results) => {
+    db.query('INSERT INTO wallets (name, description, currency, starter_balance, balance, user_id) VALUES (?, ?, ?, ?, ?, ?)', [wallet_name, wallet_description, wallet_currency, wallet_balance, wallet_balance, userID], (err, results) => {
         if (err) {
             console.error('Error creating wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -31,8 +31,9 @@ router.post('/new', tokenCheck, (req, res) => {
 })
 
 // GET WALLET 
-router.get('/', tokenCheck, (req, res) => {
-    db.query('SELECT * FROM wallets', (err, results) => {
+router.get('/', tokenCheck, (req, res) => {ú
+    const userID = req.body.user_id;
+    db.query('SELECT * FROM wallets WHERE user_id = ?', [userID], (err, results) => {
         if (err) {
             console.error('Error fetching wallets:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -48,8 +49,10 @@ router.get('/', tokenCheck, (req, res) => {
 
 // GET WALLET BY BALANCE
 router.get('/balance/:balance', tokenCheck, (req, res) => {
-    const { balance } = req.params
-    db.query('SELECT * FROM wallets WHERE balance = ?', [balance], (err, results) => {
+    const { balance } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM wallets WHERE balance = ? AND user_id = ?', [balance, userID], (err, results) => {
         if (err) {
             console.error('Error fetching wallet by balance:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -65,8 +68,10 @@ router.get('/balance/:balance', tokenCheck, (req, res) => {
 
 // GET WALLET BY ID
 router.get('/:id', tokenCheck, (req, res) => {
-    const { id } = req.params
-    db.query('SELECT * FROM wallets WHERE id = ?', [id], (err, results) => {
+    const { id } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM wallets WHERE id = ? AND user_id = ?', [id, userID], (err, results) => {
         if (err) {
             console.error('Error fetching wallet by ID:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -82,10 +87,11 @@ router.get('/:id', tokenCheck, (req, res) => {
 
 // UPDATE WALLET
 router.put('/:id', tokenCheck, (req, res) => {
-    const { id } = req.params
-    const { wallet_name, wallet_balance, wallet_currency } = req.body
+    const { id } = req.params;
+    const { wallet_name, wallet_balance, wallet_currency } = req.body;
+    const userID = req.body.user_id;
 
-    db.query('UPDATE wallets SET name = ?, balance = ?, currency = ? WHERE id = ?', [wallet_name, wallet_balance, wallet_currency, id], (err, results) => {
+    db.query('UPDATE wallets SET name = ?, balance = ?, currency = ? WHERE id = ? AND user_id = ?', [wallet_name, wallet_balance, wallet_currency, id, userID], (err, results) => {
         if (err) {
             console.error('Error updating wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -101,9 +107,10 @@ router.put('/:id', tokenCheck, (req, res) => {
 
 // DELETE WALLET
 router.delete('/:id', tokenCheck, (req, res) => {
-    const { id } = req.params
+    const { id } = req.params;
+    const userID = req.body.user_id;
 
-    db.query('DELETE FROM wallets WHERE id = ?', [id], (err, results) => {
+    db.query('DELETE FROM wallets WHERE id = ? AND user_id = ?', [id, userID], (err, results) => {
         if (err) {
             console.error('Error deleting wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })

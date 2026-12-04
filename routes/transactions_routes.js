@@ -5,7 +5,9 @@ const { tokenCheck } = require('../utils/jwt')
 
 // GET TRANSACTIONS
 router.get('/', tokenCheck, (req, res) => {
-    db.query('SELECT * FROM transactions', (err, results) => {
+    const userID = req.body.user_id;
+
+    db.query('SELECT * FROM transactions WHERE user_id = ?', [userID], (err, results) => {
         if (err) {
             console.error('Error fetching transactions:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -21,8 +23,10 @@ router.get('/', tokenCheck, (req, res) => {
 
 // GET TRANSACTIONS BY ID
 router.get('/:id', tokenCheck, (req, res) => {
-    const { id } = req.params
-    db.query('SELECT * FROM transactions WHERE id = ?', [id], (err, results) => {
+    const { id } = req.params;
+    const userID = req.body.user_id;
+    
+    db.query('SELECT * FROM transactions WHERE id = ? AND user_id = ?', [id, userID], (err, results) => {
         if (err) {
             console.error('Error fetching transactions by ID:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -38,8 +42,10 @@ router.get('/:id', tokenCheck, (req, res) => {
 
 // POST NEW TRANSACTION
 router.post('/', tokenCheck, (req, res) => {
-    const { wallet_id, amount, description, date, category, type } = req.body
-    db.query('INSERT INTO transactions (wallet_id, amount, description, date, category, type) VALUES (?, ?, ?, ?, ?, ?)', [wallet_id, amount, description, date, category, type], (err, results) => {
+    const { wallet_id, amount, description, date, category, type } = req.body;
+    const userID = req.body.user_id;
+
+    db.query('INSERT INTO transactions (wallet_id, amount, description, date, category, type, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)', [wallet_id, amount, description, date, category, type, userID], (err, results) => {
         if (err) {
             console.error('Error creating new transaction:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -55,9 +61,11 @@ router.post('/', tokenCheck, (req, res) => {
 
 // PUT TRANSACTION BY ID
 router.put('/:id', tokenCheck, (req, res) => {
-    const { id } = req.params
-    const { wallet_id, amount, description, date, category, type } = req.body
-    db.query('UPDATE transactions SET wallet_id = ?, amount = ?, description = ?, date = ?, category = ?, type = ? WHERE id = ?', [wallet_id, amount, description, date, category, type, id], (err, results) => {
+    const { id } = req.params;
+    const { wallet_id, amount, description, date, category, type } = req.body;
+    const userID = req.body.user_id;
+
+    db.query('UPDATE transactions SET wallet_id = ?, amount = ?, description = ?, date = ?, category = ?, type = ? WHERE id = ? AND user_id = ?', [wallet_id, amount, description, date, category, type, id, userID], (err, results) => {
         if (err) {
             console.error('Error updating transaction by ID:', err)
             return res.status(500).json({ error: 'Internal server error' })
@@ -73,8 +81,10 @@ router.put('/:id', tokenCheck, (req, res) => {
 
 // DELETE TRANSACTION BY ID
 router.delete('/:id', tokenCheck, (req, res) => {
-    const { id } = req.params
-    db.query('DELETE FROM transactions WHERE id = ?', [id], (err, results) => {
+    const { id } = req.params;
+    const userID = req.body.user_id;
+
+    db.query('DELETE FROM transactions WHERE id = ? AND user_id = ?', [id, userID], (err, results) => {
         if (err) {
             console.error('Error deleting transaction by ID:', err)
             return res.status(500).json({ error: 'Internal server error' })

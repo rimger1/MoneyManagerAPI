@@ -65,7 +65,35 @@ router.post('/login', (req,res) => {
 
 // GET PROFILE
 router.get('/profile', tokenCheck, (req,res) => {
-    
+        const userId = req.body.userId
+    db.query('SELECT id, username, email FROM users WHERE ID = ?', [userId], (err, result) => {
+        if(err) {
+            return res.status(500).json({error: err})
+        }
+        if(result.length == 0){
+            return res.status(404).json({error: 'User not found'})
+        }
+        return res.status(200).json({user: result[0]})
+    })
+})
+
+
+// UPDATE PROFILE
+router.put('/profile', tokenCheck, (req,res) => {
+    const userId = req.body.userId
+    const { username, email } = req.body
+    if(!username || !email){
+        return res.status(400).json({error: 'Missing required fields'})
+    }
+    db.query('UPDATE users SET username = ?, email = ? WHERE ID = ?', [username, email, userId], (err, result) => {
+        if(err) {
+            return res.status(500).json({error: 'Database error'})
+        }
+        if(result.affectedRows == 0){
+            return res.status(404).json({error: 'User not found'})
+        }
+        return res.status(200).json({message: 'Profile updated successfully'})
+    })
 })
 
 

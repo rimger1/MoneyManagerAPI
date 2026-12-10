@@ -3,7 +3,6 @@ const router = express.Router()
 var db = require('../utils/db')
 
 // Get data fro calendar from any table
-
 router.get('/', (req, res) => {
     const { table, startDate, endDate } = req.query;
 
@@ -21,6 +20,6 @@ router.get('/', (req, res) => {
     })
 })
 
-//kesz
+// DONE
 
 module.exports = router

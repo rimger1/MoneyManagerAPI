@@ -3,29 +3,15 @@ const router = express.Router()
 var db = require('../utils/db')
 const { tokenCheck,adminCheck } = require('../utils/jwt')
 
-function CategoryCheck(req, _res, next) {
-    const type = req.body.type;
-    if(type=='income'){
-        req.categories ="income";
-        next();
-    }
-    if(type=='expense'){
-        req.categories = "expense";
-        next();
-    }
-}
-
-//GET all categories
-router.get('/', tokenCheck, CategoryCheck,  (req, res) => {
-    const categories = req.categories;
-    
-    db.query(`SELECT * FROM categories WHERE type = ${categories}`,  (err, result) => {
+//GET all categories 
+router.get('/', tokenCheck, (_req, res) => {
+    db.query(`SELECT * FROM categories ORDER BY FIELD(type, 'income', 'expense'), name`, (err, result) => {
         if (err) {
             return res.status(500).json({ error: 'Error retrieving categories', error: err });
         } else {
             return res.status(200).json(result);
         }
-    })    
+    })
 });
 
 //GET category by id
@@ -63,9 +49,15 @@ router.get('/name/:name', tokenCheck, (req, res) => {
 
 //POST create new category
 router.post('/', tokenCheck, (req, res) => {
-    const { name, type } = req.body;
+    
+    const { name, type, color, icon } = req.body;
+    const userID = req.body.user_id;
 
-    db.query('INSERT INTO categories (name, type) VALUES (?, ?)', [name, type], (err, result) => {
+    if(!name || !['income', 'expense'].includes(type)) {
+        return res.status(400).json({ error: 'Missing or invalid fields' });
+    }
+
+    db.query('INSERT INTO categories (user_id, name, type, color, icon) VALUES (?, ?, ?, ?, ?)', [userID, name, type, color || '#000000', icon || 'default'], (err, result) => {
         if (err) {
             return res.status(500).json({ error: 'Error creating category', error: err });
         } else {

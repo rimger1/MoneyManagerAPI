@@ -38,8 +38,11 @@ Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
+    "user_id": 1,
     "name": "test",
-    "type": "income"
+    "type": "income",
+    "color": "#00ff00",
+    "icon": "wallet"
 }
 
 ### UPDATE CATEGORY

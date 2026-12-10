@@ -1,0 +1,33 @@
+@host = http://localhost
+
+@port= 3000
+
+@server = {{host}}:{{port}}
+
+@token = {{login.response.body.token}}
+
+
+### LOGIN
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "a",
+    "passwd": "a"
+}
+
+### CREATE TRANSACTION
+POST {{server}}/api/transactions/
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userID": 1,
+    "wallet_id": 1,
+    "amount": 10.00,
+    "description": "test transaction",
+    "date": "2023-01-01",
+    "category_id": 1,
+    "type": "income"
+}

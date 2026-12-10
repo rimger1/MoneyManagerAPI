@@ -44,6 +44,22 @@ router.get('/:id', tokenCheck, (req, res) => {
         }
     });
 });
+//GET category by name
+router.get('/name/:name', tokenCheck, (req, res) => {
+    const categoryName = req.params.name;
+
+    db.query('SELECT * FROM categories WHERE name = ?', [categoryName], (err, result) => {
+        if (err) {
+            return res.status(500).json({ error: 'Error retrieving category', error: err });
+        } else {
+            if (result.length === 0) {
+                return res.status(404).json({ error: 'Category not found' });
+            } else {
+                return res.status(200).json(result[0]);
+            }
+        }
+    });
+});
 
 //POST create new category
 router.post('/', tokenCheck, (req, res) => {

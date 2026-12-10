@@ -4,10 +4,11 @@
 
 @server = {{host}}:{{port}}
 
-@token = {{/api/auth/login.response.body.token}}
+@token = {{login.response.body.token}}
 
 
 ### LOGIN
+# @name login
 POST {{server}}/api/auth/login
 Content-Type: application/json
 
@@ -23,6 +24,11 @@ Authorization: Bearer {{token}}
 
 ### GET CATEGORY BY ID
 GET {{server}}/api/categories/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### GET CATEGORY BY NAME
+GET {{server}}/api/categories/name/test
 Content-Type: application/json
 Authorization: Bearer {{token}}
 

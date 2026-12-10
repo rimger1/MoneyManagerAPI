@@ -24,9 +24,9 @@ Authorization: Bearer {{token}}
 
 {
     "userID": 1,
-    "wallet_name": "teszt wallet 2",
-    "wallet_description": "teszt wallet description",
-    "wallet_balance": 100.00
+    "wallet_name": "teszt wallet 3",
+    "wallet_description": "teszt wallet description 3",
+    "wallet_balance": 30.00
 }
 
 ### GET WALLET
@@ -37,3 +37,45 @@ Authorization: Bearer {{token}}
 {
     "userID": 1
 }
+
+### GET WALLET BY BALANCE
+GET {{server}}/api/wallets/balance/30.00
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userID": 1,
+    "wallet_balance": 30.00
+}
+
+### GET WALLET BY ID
+GET {{server}}/api/wallets/4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userID": 1
+}
+
+### UPDATE WALLET
+PATCH {{server}}/api/wallets/3
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userID": 1,
+    "wallet_name": "updated teszt wallet 2",
+    "wallet_description": "updated wallet description 2",
+    "wallet_balance": 50.00
+}
+
+### DELETE WALLET
+DELETE {{server}}/api/wallets/5
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userID": 1
+}
+
+### DONE

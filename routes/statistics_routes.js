@@ -1,10 +1,10 @@
 const express = require('express')
 const router = express.Router()
 var db = require('../utils/db')
-const { tokenCheck} = require('../utils/jwt')
+const { tokenCheck,adminCheck} = require('../utils/jwt')
 
 //all income
-router.get('/income', tokenCheck, (req, res) => {
+router.get('/income', tokenCheck, (_req, res) => {
     db.query('SELECT * FROM transactions WHERE type = "income"', (err, result) => {
         if (err) {
             return res.status(500).json({ error: 'Error retrieving income', error: err });
@@ -15,7 +15,7 @@ router.get('/income', tokenCheck, (req, res) => {
 });
 
 //all expenses
-router.get('/expenses', tokenCheck, (req, res) => {
+router.get('/expenses', tokenCheck, (_req, res) => {
     db.query('SELECT * FROM transactions WHERE type = "expense"', (err, result) => {
         if (err) {
             return res.status(500).json({ error: 'Error retrieving expenses', error: err });

@@ -18,28 +18,35 @@ Content-Type: application/json
 
 ### TOTAL INCOME
 GET {{server}}/api/statistics/total-income
+Content-Type: application/json
 Authorization: Bearer {{token}}
 
 ### TOTAL EXPENSES
 GET {{server}}/api/statistics/total-expenses
+Content-Type: application/json
 Authorization: Bearer {{token}}
 
 ### MONTHLY RESULT
 GET {{server}}/api/statistics/monthly-result
+Content-Type: application/json
 Authorization: Bearer {{token}}
 
 ### MONTHLY RESULT BY YEAR
 GET {{server}}/api/statistics/monthly-result?year=2026
+Content-Type: application/json
 Authorization: Bearer {{token}}
 
 ### LARGEST EXPENSE
 GET {{server}}/api/statistics/largest-expense
+Content-Type: application/json
 Authorization: Bearer {{token}}
 
 ### AVERAGE DAILY EXPENSE
 GET {{server}}/api/statistics/average-daily-expense
+Content-Type: application/json
 Authorization: Bearer {{token}}
 
 ### AVERAGE MONTHLY EXPENSE
 GET {{server}}/api/statistics/average-monthly-expense
+Content-Type: application/json
 Authorization: Bearer {{token}}

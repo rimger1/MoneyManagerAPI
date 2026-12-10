@@ -13,3 +13,36 @@ Content-Type: application/json
     "email": "a",
     "passwd": "a"
 }
+
+
+### get transfers
+GET {{server}}/api/transfers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": 1
+}
+
+
+### post transfer
+POST {{server}}/api/transfers
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": 1,
+    "sender_wallet_id": 1,
+    "receiver_wallet_id": 2,
+    "amount": 10.00
+}
+
+
+### delete transfer
+DELETE {{server}}/api/transfers/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": 1
+}

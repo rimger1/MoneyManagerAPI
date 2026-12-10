@@ -19,7 +19,7 @@ router.get('/', (req, res) => {
 
 // POST TRANSFER
 router.post('/', tokenCheck, (req,res) => {
-    const userId = req.user.id
+    const userId = req.body.userId
     const { sender_wallet_id, receiver_wallet_id, amount } = req.body
     if(!sender_wallet_id || !receiver_wallet_id || !amount){
         return res.status(400).json({error: 'Missing required fields'})
@@ -48,16 +48,16 @@ router.post('/', tokenCheck, (req,res) => {
                 conn.release()
                 return res.status(500).json({error: 'Database error'})
             }
-
-            conn.query('UPDATE wallets SET balance = balance - ? WHERE id = ? AND user_id = ? AND balance >= ?', [amount, sender_wallet_id, userId, amount], (err, result) => {
+            
+            conn.query('UPDATE wallets SET balance = balance - ? WHERE ID = ? AND user_id = ? AND balance >= ?', [amount, sender_wallet_id, userId, amount], (err, result) => {
                 if(err) {
                     return rollback(500, 'Database error')
                 }
                 if(result.affectedRows == 0){
                     return rollback(400, 'Sender wallet not found or insufficient balance')
                 }
-
-                conn.query('UPDATE wallets SET balance = balance + ? WHERE id = ? AND user_id = ?', [amount, receiver_wallet_id, userId], (err, result) => {
+                
+                conn.query('UPDATE wallets SET balance = balance + ? WHERE ID = ? AND user_id = ?', [amount, receiver_wallet_id, userId], (err, result) => {
                     if(err) {
                         return rollback(500, 'Database error')
                     }
@@ -65,7 +65,7 @@ router.post('/', tokenCheck, (req,res) => {
                         return rollback(404, 'Receiver wallet not found')
                     }
 
-                    conn.query('INSERT INTO transfers (user_id, sender_wallet_id, receiver_wallet_id, amount) VALUES (?, ?, ?, ?)', [userId, sender_wallet_id, receiver_wallet_id, amount], (err, result) => {
+                    conn.query('INSERT INTO transfers (user_id, source_wallet_id, target_wallet_id, amount) VALUES (?, ?, ?, ?)', [userId, sender_wallet_id, receiver_wallet_id, amount], (err, result) => {
                         if(err) {
                             return rollback(500, 'Database error')
                         }
@@ -86,7 +86,7 @@ router.post('/', tokenCheck, (req,res) => {
 
 // delte transfer by id
 router.delete('/:id', tokenCheck, (req,res) => {
-    const userId = req.user.id
+    const userId = req.body.userId
     const transferId = req.params.id
     if(!transferId){
         return res.status(400).json({error: 'Missing required fields'})

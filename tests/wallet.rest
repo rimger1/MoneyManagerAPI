@@ -4,9 +4,11 @@
 
 @server = {{host}}:{{port}}
 
-@token = {{/api/auth/login.response.body.token}}
+@token = {{login.response.body.token}}
+
 
 ### LOGIN
+# @name login
 POST {{server}}/api/auth/login
 Content-Type: application/json
 
@@ -15,8 +17,23 @@ Content-Type: application/json
     "passwd": "a"
 }
 
+### CREATE WALLET
+POST {{server}}/api/wallets/new
+Content-Type: application/json
+Authorization: Bearer {{token}}
 
+{
+    "userID": 1,
+    "wallet_name": "teszt wallet 2",
+    "wallet_description": "teszt wallet description",
+    "wallet_balance": 100.00
+}
 
 ### GET WALLET
-GET {{server}}/api/wallet
+GET {{server}}/api/wallets
+Content-Type: application/json
 Authorization: Bearer {{token}}
+
+{
+    "userID": 1
+}

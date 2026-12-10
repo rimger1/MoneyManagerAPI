@@ -86,12 +86,12 @@ router.get('/:id', tokenCheck, (req, res) => {
 })
 
 // UPDATE WALLET
-router.put('/:id', tokenCheck, (req, res) => {
+router.patch('/:id', tokenCheck, (req, res) => {
     const { id } = req.params;
-    const { wallet_name, wallet_balance, wallet_currency } = req.body;
+    const { wallet_name, wallet_description, wallet_balance } = req.body;
     const userID = req.body.userID;
 
-    db.query('UPDATE wallets SET name = ?, balance = ?, currency = ? WHERE id = ? AND user_id = ?', [wallet_name, wallet_balance, wallet_currency, id, userID], (err, results) => {
+    db.query('UPDATE wallets SET name = ?, description = ?, balance = ? WHERE id = ? AND user_id = ?', [wallet_name, wallet_description, wallet_balance, id, userID], (err, results) => {
         if (err) {
             console.error('Error updating wallet:', err)
             return res.status(500).json({ error: 'Internal server error' })

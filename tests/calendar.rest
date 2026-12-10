@@ -1,0 +1,28 @@
+@host = http://localhost
+@port = 3000
+@server = {{host}}:{{port}}
+@token = {{login.response.body.token}}
+
+
+### LOGIN
+# @name login
+POST {{server}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "a",
+    "passwd": "a"
+}
+
+
+### post calendar
+POST {{server}}/api/calendar
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": 1,
+    "table": "transfers",
+    "startDate": "2024-01-01",
+    "endDate": "2027-12-31"
+}

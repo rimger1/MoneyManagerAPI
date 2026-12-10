@@ -4,10 +4,11 @@
 
 @server = {{host}}:{{port}}
 
-@token = {{/api/auth/login.response.body.token}}
+@token = {{login.response.body.token}}
 
 
 ### LOGIN
+# @name login
 POST {{server}}/api/auth/login
 Content-Type: application/json
 
@@ -26,14 +27,22 @@ GET {{server}}/api/categories/1
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
+### GET CATEGORY BY NAME
+GET {{server}}/api/categories/name/test
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
 ### CREATE CATEGORY
 POST {{server}}/api/categories
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
 {
+    "user_id": 1,
     "name": "test",
-    "type": "income"
+    "type": "income",
+    "color": "#00ff00",
+    "icon": "wallet"
 }
 
 ### UPDATE CATEGORY

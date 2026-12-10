@@ -41,6 +41,6 @@ Authorization: Bearer {{token}}
 
 {
     "userId": 1,
-    "username": "b",
-    "email": "b"
+    "username": "a",
+    "email": "a"
 }

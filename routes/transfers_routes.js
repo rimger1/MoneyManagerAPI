@@ -18,9 +18,6 @@ router.get('/', (req, res) => {
     })
 })
 
-
-
-
 // POST TRANSFER
 router.post('/', tokenCheck, (req,res) => {
     const userId = req.user.id
@@ -88,7 +85,6 @@ router.post('/', tokenCheck, (req,res) => {
     })
 })
 
-
 // delte transfer by id
 router.delete('/:id', tokenCheck, (req,res) => {
     const userId = req.user.id
@@ -107,6 +103,6 @@ router.delete('/:id', tokenCheck, (req,res) => {
     })
 })
 
-//kesz
+// DONE
 
 module.exports = router

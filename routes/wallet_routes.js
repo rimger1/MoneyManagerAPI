@@ -123,6 +123,7 @@ router.delete('/:id', tokenCheck, (req, res) => {
         return res.status(200).json({ message: 'Wallet deleted successfully' })
     })
 })
-//kesz
+
+// DONE
 
 module.exports = router

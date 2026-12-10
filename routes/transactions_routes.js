@@ -174,6 +174,6 @@ router.delete('/:id', tokenCheck, (req, res) => {
     })
 })
 
-//kesz
+// DONE
 
 module.exports = router

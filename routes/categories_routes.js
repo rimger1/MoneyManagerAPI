@@ -93,6 +93,6 @@ router.delete('/:id', tokenCheck, adminCheck, (req, res) => {
     });
 });
 
-//kesz
+// DONE
 
 module.exports = router

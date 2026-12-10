@@ -3,7 +3,6 @@ const router = express.Router()
 var db = require('../utils/db')
 const { tokenCheck } = require('../utils/jwt')
 
-
 // get transfers
 router.get('/', (req, res) => {
     const userId = req.body.userId

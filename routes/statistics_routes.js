@@ -3,7 +3,6 @@ const router = express.Router()
 var db = require('../utils/db')
 const { tokenCheck} = require('../utils/jwt')
 
-
 //all income
 router.get('/income', tokenCheck, (req, res) => {
     db.query('SELECT * FROM transactions WHERE type = "income"', (err, result) => {

@@ -28,6 +28,6 @@ Authorization: Bearer {{token}}
     "amount": 10.00,
     "description": "test transaction",
     "date": "2023-01-01",
-    "category_id": 1,
+    "category_id": 4,
     "type": "income"
 }

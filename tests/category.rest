@@ -46,7 +46,7 @@ Authorization: Bearer {{token}}
 }
 
 ### UPDATE CATEGORY
-PUT {{server}}/api/categories/1
+PUT {{server}}/api/categories/5
 Content-Type: application/json
 Authorization: Bearer {{token}}
 
@@ -56,6 +56,6 @@ Authorization: Bearer {{token}}
 }
 
 #### DELETE CATEGORY
-DELETE {{server}}/api/categories/1
+DELETE {{server}}/api/categories/5
 Content-Type: application/json
 Authorization: Bearer {{token}}

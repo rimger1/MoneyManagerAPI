@@ -70,7 +70,7 @@ router.post('/', tokenCheck, (req, res) => {
 router.put('/:id', tokenCheck, (req, res) => {
     const categoryId = req.params.id;
     const { name, type } = req.body;
-
+console.log(categoryId, name, type);
     db.query('UPDATE categories SET name = ?, type = ? WHERE id = ?', [name, type, categoryId], (err, result) => {
         if (err) {
             return res.status(500).json({ error: 'Error updating category', error: err });
@@ -85,7 +85,7 @@ router.put('/:id', tokenCheck, (req, res) => {
 });
 
 //DELETE category by id
-router.delete('/:id', tokenCheck, adminCheck, (req, res) => {
+router.delete('/:id', tokenCheck,  (req, res) => {
     const categoryId = req.params.id;
 
     db.query('DELETE FROM categories WHERE id = ?', [categoryId], (err, result) => {

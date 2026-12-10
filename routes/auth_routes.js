@@ -93,4 +93,6 @@ router.put('/profile', tokenCheck, (req,res) => {
     })
 })
 
+//kesz
+
 module.exports = router

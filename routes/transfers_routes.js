@@ -88,4 +88,25 @@ router.post('/', tokenCheck, (req,res) => {
     })
 })
 
+
+// delte transfer by id
+router.delete('/:id', tokenCheck, (req,res) => {
+    const userId = req.user.id
+    const transferId = req.params.id
+    if(!transferId){
+        return res.status(400).json({error: 'Missing required fields'})
+    }
+    db.query('DELETE FROM transfers WHERE id = ? AND user_id = ?', [transferId, userId], (err, result) => {
+        if(err) {
+            return res.status(500).json({error: 'Database error'})
+        }
+        if(result.affectedRows == 0){
+            return res.status(404).json({error: 'Transfer not found'})
+        }
+        return res.status(200).json({message: 'Transfer deleted successfully'})
+    })
+})
+
+//kesz
+
 module.exports = router

@@ -10,7 +10,6 @@ const run = () => {
             source_wallet_id INT NOT NULL,
             target_wallet_id INT NOT NULL,
             amount DECIMAL(10, 2) NOT NULL,
-            credited_amount DECIMAL(10, 2) NOT NULL,
             date DATETIME NOT NULL,
             description VARCHAR(255),
             FOREIGN KEY (user_id) REFERENCES users(id),

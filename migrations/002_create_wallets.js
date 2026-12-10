@@ -9,7 +9,6 @@ const run = () => {
             user_id INT NOT NULL,
             name VARCHAR(255) NOT NULL,
             description TEXT,
-            currency VARCHAR(10) NOT NULL,
             balance DECIMAL(10, 2) NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES users(ID)
